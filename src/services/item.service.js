@@ -1,14 +1,23 @@
-// SIMULACIÓN DE DATOS MIENTRAS SE CONECTA EL BACKEND
+import axios from 'axios';
+
+const API_URL = 'http://localhost:3000/items';
+
 export const getItems = async () => {
-  // Cuando conecte el backend, esto será:
-  // return await axios.get('http://localhost:3000/api/items', headers...);
-  
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve([
-        { id: 1, nombre: 'Laptop', descripcion: 'Mock de laptop', estado: true },
-        { id: 2, nombre: 'Mouse', descripcion: 'Mock de mouse', estado: true }
-      ]);
-    }, 800);
-  });
+  const response = await axios.get(API_URL);
+  return response.data;
+};
+
+export const createItem = async (item) => {
+  const response = await axios.post(API_URL, item);
+  return response.data;
+};
+
+export const updateItem = async (id, item) => {
+  const response = await axios.put(`${API_URL}/${id}`, item);
+  return response.data;
+};
+
+export const deleteItem = async (id) => {
+  const response = await axios.delete(`${API_URL}/${id}`);
+  return response.data;
 };

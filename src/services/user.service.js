@@ -1,19 +1,29 @@
-// SIMULACIÓN DE DATOS MIENTRAS SE CONECTA EL BACKEND
+import axios from 'axios';
+
+const API_URL = 'http://localhost:3000/users';
+
 export const getUsers = async () => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve([
-        { id: 1, username: 'admin_1', rol: 'admin', account_locked: false },
-        { id: 2, username: 'admin_2', rol: 'admin', account_locked: true }
-      ]);
-    }, 800);
-  });
+  const response = await axios.get(API_URL);
+  return response.data;
 };
 
-export const unlockUser = async (id) => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve({ message: 'Usuario desbloqueado exitosamente' });
-    }, 500);
-  });
+export const createUser = async (user) => {
+  const response = await axios.post(API_URL, user);
+  return response.data;
+};
+
+export const updateUser = async (id, user) => {
+  const response = await axios.put(`${API_URL}/${id}`, user);
+  return response.data;
+};
+
+export const deleteUser = async (id) => {
+  const response = await axios.delete(`${API_URL}/${id}`);
+  return response.data;
+};
+
+export const unlockUser = async (id, user) => {
+  // Simplemente actualizamos el account_locked a false
+  const response = await axios.put(`${API_URL}/${id}`, { ...user, account_locked: false });
+  return response.data;
 };

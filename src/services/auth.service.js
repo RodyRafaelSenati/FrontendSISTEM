@@ -1,14 +1,22 @@
-// SIMULACIÓN DE DATOS MIENTRAS SE CONECTA EL BACKEND
+import axios from 'axios';
+
+const API_URL = 'http://localhost:3000/users';
+
 export const loginUser = async (credentials) => {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      if (credentials.username === 'superadmin' && credentials.password === '123456') {
-        resolve({ token: 'mock_super_jwt_token_123' });
-      } else if (credentials.username === 'admin' && credentials.password === '123456') {
-        resolve({ token: 'mock_admin_jwt_token_456' });
-      } else {
-        reject({ response: { status: 401, data: { message: 'Credenciales inválidas' } } });
-      }
-    }, 1000); // Simulando red
-  });
+  // Para propósitos de este MOCK con json-server,
+  // buscaremos el usuario en la "base de datos". En la vida real, el backend verifica esto.
+  const response = await axios.get(API_URL);
+  const users = response.data;
+  
+  const user = users.find(u => u.username === credentials.username && u.password === credentials.password);
+  
+  if (user) {
+    if (user.account_locked) {
+      throw { response: { data: { message: 'Cuenta bloqueada. Contacte al super administrador.' } } };
+    }
+    // Generamos un token "falso" que el frontend pueda decodificar
+    return { token: `mock_${user.role}_jwt_token_${user.id}` };
+  } else {
+    throw { response: { data: { message: 'Credenciales inválidas' } } };
+  }
 };

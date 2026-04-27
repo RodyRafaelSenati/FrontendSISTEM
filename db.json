@@ -1,0 +1,12 @@
+{
+  "users": [
+    { "id": 1, "username": "admin", "password": "123", "role": "admin", "account_locked": false },
+    { "id": 2, "username": "superadmin", "password": "123", "role": "super_admin", "account_locked": false },
+    { "id": 3, "username": "user_locked", "password": "123", "role": "admin", "account_locked": true }
+  ],
+  "items": [
+    { "id": 1, "nombre": "Laptop", "descripcion": "Computadora portátil de alto rendimiento", "estado": true },
+    { "id": 2, "nombre": "Mouse", "descripcion": "Mouse inalámbrico ergonómico", "estado": true },
+    { "id": 3, "nombre": "Teclado", "descripcion": "Teclado mecánico RGB", "estado": false }
+  ]
+}

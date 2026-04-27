@@ -6,6 +6,7 @@ import { Toaster } from 'react-hot-toast';
 import Layout from './components/layout/Layout';
 import Login from './pages/auth/Login';
 import ItemsCrud from './pages/dashboard/ItemsCrud';
+import UserManagement from './pages/admin/UserManagement';
 
 // Guard para rutas protegidas
 const ProtectedRoute = ({ children, roles }) => {
@@ -46,10 +47,7 @@ function App() {
           <Route path="/dashboard" element={<ItemsCrud />} />
           <Route path="/admin" element={
             <ProtectedRoute roles={['super_admin']}>
-              <div style={{ padding: '2rem' }}>
-                <h1 className="gradient-text">Panel de Super Administrador</h1>
-                <p className="text-muted">Gestión de usuarios y desbloqueo de cuentas. (Módulo en construcción)</p>
-              </div>
+              <UserManagement />
             </ProtectedRoute>
           } />
         </Route>
